@@ -24,8 +24,12 @@ provider "azurerm" {
 ## Section to provide a random Azure region for the resource group
 # This allows us to randomize the region for the resource group.
 module "regions" {
-  source  = "Azure/regions/azurerm"
-  version = "0.3.1"
+  source  = "Azure/avm-utl-regions/azurerm"
+  version = "0.15.0"
+
+  location         = "eastus"
+  enable_telemetry = var.enable_telemetry
+  is_recommended   = true
 }
 
 data "azurerm_client_config" "current" {}
